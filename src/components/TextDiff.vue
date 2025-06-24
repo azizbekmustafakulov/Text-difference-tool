@@ -1,44 +1,63 @@
 <script setup>
 import { ref } from 'vue';
-import { diffWords } from 'diff';
+import { diffChars } from 'diff';
 
 const textA = ref('');
 const textB = ref('');
-const diffResult = ref('');
+const leftDiff = ref('');
+const rightDiff = ref('');
 
 function computeDiff() {
-  const diff = diffWords(textA.value, textB.value);
-  diffResult.value = diff
-    .map((part) => {
-      const color = part.added
-        ? 'green'
-        : part.removed
-          ? 'red'
-          : 'black';
-      return `<span style="color: ${color}">${part.value}</span>`;
-    })
-    .join('');
+  const diff = diffChars(textA.value, textB.value);
+  let leftHtml = '';
+  let rightHtml = '';
+
+  for (const part of diff) {
+    if (part.added) {
+      rightHtml += `<span style="background-color: #acf2bd; color: #24292f; font-weight: bold; padding: 2px 4px; border-radius: 3px; font-family: monospace;">${part.value}</span>`;
+    } 
+    else if (part.removed) {
+      leftHtml += `<span style="background-color: #fdd; color: #24292f; font-weight: bold; padding: 2px 4px; border-radius: 3px; font-family: monospace;">${part.value}</span>`;
+    } 
+    else {
+      leftHtml += `<span>${part.value}</span>`;
+      rightHtml += `<span>${part.value}</span>`;
+    }
+
+  }
+
+  leftDiff.value = leftHtml;
+  rightDiff.value = rightHtml;
 }
 </script>
 
 <template>
   <div class="text-diff">
     <h1>Text Diff Tool</h1>
+
+    <!-- Top Inputs -->
     <div class="inputs">
       <textarea v-model="textA" placeholder="Original Text" />
       <textarea v-model="textB" placeholder="Modified Text" />
     </div>
+
+    <!-- Compare Button -->
     <button @click="computeDiff">
       Compare
     </button>
-    <div class="diff-output" v-html="diffResult" />
+
+    <!-- Diff Output -->
+    <div class="diff-results">
+      <div class="diff-box" v-html="leftDiff" />
+      <div class="diff-box" v-html="rightDiff" />
+    </div>
   </div>
 </template>
 
 <style scoped>
 .text-diff {
   padding: 2rem;
-  max-width: 100%; /* remove hard limit */
+  max-width: 1200px; /* previously 1000px */
   margin: auto;
   font-family: sans-serif;
   text-align: center;
@@ -46,15 +65,16 @@ function computeDiff() {
 
 .inputs {
   display: flex;
-  flex-direction: row;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  width: 100%;
   justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
 }
 
 textarea {
-  width: 45vw; /* each box gets ~45% of viewport */
+  flex: 1;
+  width: 25vw; /* fixed width relative to viewport */
+  min-width: 400px;
   height: 300px;
   padding: 1rem;
   font-family: monospace;
@@ -90,8 +110,23 @@ button:hover {
   font-family: monospace;
   font-size: 1rem;
   text-align: left;
-  max-width: 90%;
-  margin-left: auto;
-  margin-right: auto;
+}
+.diff-results {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.diff-box {
+  flex: 1;
+  min-height: 200px;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: #f9fafb;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: monospace;
+  text-align: left;
 }
 </style>
