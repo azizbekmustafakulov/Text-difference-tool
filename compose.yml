@@ -1,0 +1,9 @@
+services:
+  text-diff:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: text-diff:latest
+    container_name: text-diff-container
+    ports:
+      - "4173:4173"

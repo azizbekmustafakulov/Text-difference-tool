@@ -15,15 +15,14 @@ function computeDiff() {
   for (const part of diff) {
     if (part.added) {
       rightHtml += `<span style="background-color: #acf2bd; color: #24292f; font-weight: bold; padding: 2px 4px; border-radius: 3px; font-family: monospace;">${part.value}</span>`;
-    } 
+    }
     else if (part.removed) {
       leftHtml += `<span style="background-color: #fdd; color: #24292f; font-weight: bold; padding: 2px 4px; border-radius: 3px; font-family: monospace;">${part.value}</span>`;
-    } 
+    }
     else {
       leftHtml += `<span>${part.value}</span>`;
       rightHtml += `<span>${part.value}</span>`;
     }
-
   }
 
   leftDiff.value = leftHtml;
