@@ -122,7 +122,7 @@ button:hover {
   border: 1px solid #ccc;
   padding: 1rem;
   border-radius: 8px;
-  background-color: #f9fafb;
+  background-color: #00000000;
   white-space: pre-wrap;
   word-break: break-word;
   font-family: monospace;
